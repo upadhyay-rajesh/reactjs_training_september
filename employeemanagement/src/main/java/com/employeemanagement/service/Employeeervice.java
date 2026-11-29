@@ -24,21 +24,21 @@ public class Employeeervice implements EmployeeServiceInterface {
 	}
 
 	@Override
-	public String createEmployeeService(Employee ee) {
+	public Employee createEmployeeService(Employee ee) {
 		ed.save(ee);
-		return "record created";
+		return ee;
 	}
 
 	@Override
 	public String deleteEmployeeService(int id) {
 		ed.deleteById(id);
-		return "record deleted";
+		return "employee deleted";
 	}
 
 	@Override
-	public String deleteEmployeeService(Employee ee) {
+	public Employee editEmployeeService(Employee ee) {
 		ed.saveAndFlush(ee);
-		return "record edited";
+		return ee;
 	}
 
 	@Override

@@ -8,11 +8,11 @@ public interface EmployeeServiceInterface {
 
 	List<Employee> getAllEmployee();
 
-	String createEmployeeService(Employee ee);
+	Employee createEmployeeService(Employee ee);
 
 	String deleteEmployeeService(int id);
 
-	String deleteEmployeeService(Employee ee);
+	Employee editEmployeeService(Employee ee);
 
 	Employee getEmployeeById(int id);
 

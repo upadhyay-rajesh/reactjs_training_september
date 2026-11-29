@@ -1,6 +1,6 @@
 package com.employeemanagement.controller;
 
-import java.util.List;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -14,37 +14,78 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+
+
 import com.employeemanagement.entity.Employee;
 import com.employeemanagement.service.EmployeeServiceInterface;
 
 @RestController
 @CrossOrigin("*")
-@RequestMapping("/employee")
+@RequestMapping("v1/employees")
 public class EmployeeController {
 	
 	@Autowired
-	private EmployeeServiceInterface ei;
+	private EmployeeServiceInterface employeeService;
 
 	@GetMapping
-	public List<Employee> getAllEmployee(){
-		return ei.getAllEmployee();
-	}
-	
-	@GetMapping("/{id}")
-	public Employee getEmployee(@PathVariable("id") String id) {
-		return ei.getEmployeeById(Integer.parseInt(id));
-	}
-	
-	@PostMapping
-	public String createEmployee(@RequestBody Employee ee) {
-		return ei.createEmployeeService(ee);
-	}
-	@DeleteMapping("/{id}")
-	public String deleteEmployee(@PathVariable("id") String id) {
-		return ei.deleteEmployeeService(Integer.parseInt(id));
-	}
-	@PutMapping("/{id}")
-	public String editEmployee(@RequestBody Employee ee,@PathVariable("id") String id) {
-		return ei.deleteEmployeeService(ee);
-	}
+    public ResponseEntity<List<Employee>> findAll() {
+
+        List<Employee> employees = employeeService.getAllEmployee();
+
+        return ResponseEntity.ok(employees);
+    }
+
+    // GET EMPLOYEE BY ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Employee> findById(
+            @PathVariable int id) {
+
+        Employee employee = employeeService.getEmployeeById(id);
+
+        return ResponseEntity.ok(employee);
+    }
+
+    // CREATE EMPLOYEE
+    @PostMapping
+    public ResponseEntity<Employee> createPost(
+            @RequestBody Employee employee) {
+
+        Employee savedEmployee = employeeService.createEmployeeService(employee);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(savedEmployee);
+    }
+
+    // UPDATE EMPLOYEE
+    @PutMapping("/{id}")
+    public ResponseEntity<Employee> updatePost(
+            @RequestBody Employee employee,
+            @PathVariable Long id) {
+
+        Employee updatedEmployee =
+                employeeService.editEmployeeService(employee);
+
+        return ResponseEntity.ok(updatedEmployee);
+    }
+
+    // DELETE EMPLOYEE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletePost(
+            @PathVariable int id) {
+
+        employeeService.deleteEmployeeService(id);
+
+        return ResponseEntity.ok(
+                "Employee deleted successfully"
+        );
+    }
 }
+
+
+
+
